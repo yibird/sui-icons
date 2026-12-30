@@ -1,0 +1,77 @@
+{
+  "name": "@s-design/sui-icons",
+  "version": "0.1.0",
+  "publishConfig": {
+    "access": "public"
+  },
+  "description": "Ant Design icon components for SolidJS 2.x and SUI, generated from @ant-design/icons-svg.",
+  "keywords": [
+    "ant-design",
+    "antd",
+    "icons",
+    "solid",
+    "solidjs",
+    "sui",
+    "svg"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yibird/sui-icons.git"
+  },
+  "files": [
+    "es",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./es/index.js",
+  "module": "./es/index.js",
+  "types": "./es/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./es/index.d.ts",
+      "import": "./es/index.js"
+    },
+    "./icons/*": {
+      "types": "./es/icons/*.d.ts",
+      "import": "./es/icons/*.js"
+    },
+    "./es/*": {
+      "types": "./es/*.d.ts",
+      "import": "./es/*.js"
+    }
+  },
+  "scripts": {
+    "generate": "node scripts/generate-icons.mjs",
+    "build": "vp build && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vp test run",
+    "lint": "vp lint",
+    "fmt": "vp fmt",
+    "check": "vp check",
+    "check:pkg": "publint",
+    "prepublishOnly": "pnpm check && pnpm typecheck && pnpm test && pnpm build && pnpm check:pkg"
+  },
+  "dependencies": {
+    "@solidjs/web": "^2.0.6",
+    "solid-js": "^2.0.6"
+  },
+  "devDependencies": {
+    "@ant-design/icons-svg": "^4.4.2",
+    "@solidjs/vite-plugin": "^3.0.1",
+    "@types/node": "^24.0.0",
+    "happy-dom": "^20.0.0",
+    "publint": "^0.3.25",
+    "typescript": "^7.1.2",
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.5000",
+    "vite-plus": "^1.12.0",
+    "vitest": "^5.1.2"
+  },
+  "peerDependencies": {
+    "@solidjs/web": "^2.0.0",
+    "solid-js": "^2.0.0"
+  }
+}
