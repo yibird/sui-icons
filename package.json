@@ -1,9 +1,6 @@
 {
   "name": "@s-design/sui-icons",
-  "version": "0.1.0",
-  "publishConfig": {
-    "access": "public"
-  },
+  "version": "0.0.1",
   "description": "Ant Design icon components for SolidJS 2.x and SUI, generated from @ant-design/icons-svg.",
   "keywords": [
     "ant-design",
@@ -43,6 +40,9 @@
       "types": "./es/*.d.ts",
       "import": "./es/*.js"
     }
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "scripts": {
     "generate": "node scripts/generate-icons.mjs",
